@@ -1,9 +1,10 @@
-// One Egg, One Legendary Breakfast — entry program.
-// The dish: exactly one egg, fried lacy-crisp in a hot pan so its white
-// spreads into a golden lace crown, served over crispy smashed potatoes
-// with the runny yolk broken as the sauce. Buttered sourdough soldiers,
-// blistered cherry tomatoes, wilted spinach and chili oil — all plain
-// kitchen staples — stretch that single egg into a full legendary plate.
+// One Egg, One Legendary Breakfast — v2 entry program.
+// The dish: one egg as a sunrise. A single flawless sunny-side-up egg,
+// yolk round and unbroken like a rising sun, crowns a glossy mound of
+// black forbidden rice in a dark rustic bowl — chili-oil ribbon, scallions
+// and sesame, chopsticks on the rim, steam rising in low morning light.
+// The black/gold contrast makes the one egg the whole picture: the rice
+// stretches it into a generous breakfast while the yolk stays the hero.
 // The finished photograph ships in this repo as entry.png; this program
 // copies it byte-for-byte to the output path the harness asks for.
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -27,6 +28,8 @@ export function main(): void {
 
 // Authored verification: re-read the written file and enforce the gate —
 // a whole PNG or JPEG, at most 1 MiB, exactly 1024x1024 pixels.
+// v2 note: the entry file is JPEG data under the .png name (same as v1);
+// the gate accepts either format, so the check below reads both.
 export function verifyEntry(path: string): void {
   if (!existsSync(path)) throw new Error("entry image was not written");
   const bytes = readFileSync(path);
